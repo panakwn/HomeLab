@@ -9,20 +9,20 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 
 ## Services
 
-- **Jellyfin** — media streaming server
-- **Home Assistant** — home automation
-- **Zigbee2MQTT + Mosquitto** — Zigbee device integration via MQTT
-- **ESPHome** — firmware for ESP boards
-- **Minecraft** — modded game server
+- **[Jellyfin](Jellyfin/README.md)** — media streaming server
+- **[Home Assistant](Home%20Assistant/README.md)** — home automation
+- **[Zigbee2MQTT](Zigbee2MQTT/README.md) + [Mosquitto](Mosquitto/README.md)** — Zigbee device integration via MQTT
+- **[ESPHome](ESPHome/README.md)** — firmware for ESP boards
+- **[Minecraft](Minecraft/README.md)** — modded game server
 - **WireGuard** — self-hosted VPN for remote access, runs directly on the server without Docker
-- **Ollama** — runs language models locally, CPU only
-- **LLM Assistant** — controls the Home Assistant lights with plain English (my thesis project)
+- **[Ollama](ollama/README.md)** — runs language models locally, CPU only
+- **[LLM Assistant](llm-assistant/README.md)** — controls the Home Assistant lights with plain English (my thesis project)
 
 (Each Docker service has its own folder with a README explaining the setup and a "docker-compose.yml")
 
 ## Planned
 
-- **Samba** — NAS / LAN file sharing
+- **[Samba](Samba/README.md)** — NAS / LAN file sharing
 
 ## IoT & Automation
  
