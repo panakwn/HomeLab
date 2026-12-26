@@ -9,14 +9,16 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 
 ## Services
 
-- **[Jellyfin](jellyfin/README.md)** — media streaming server
-- **[Home Assistant](home-assistant/README.md)** — home automation
-- **[Zigbee2MQTT](zigbee2mqtt/README.md) + [Mosquitto](mosquitto/README.md)** — Zigbee device integration via MQTT
-- **[ESPHome](esphome/README.md)** — firmware for ESP boards
-- **[Minecraft](minecraft/README.md)** — modded game server
-- **[WireGuard](wireguard/README.md)** — self-hosted VPN for remote access, runs directly on the server without Docker
-- **[Ollama](ollama/README.md)** — runs language models locally, CPU only
-- **[LLM Assistant](llm-assistant/README.md)** — controls the Home Assistant lights with plain English (my thesis project)
+| Service | What it does |
+|---|---|
+| [Jellyfin](jellyfin/README.md) | Media streaming server |
+| [Home Assistant](home-assistant/README.md) | Home automation |
+| [Zigbee2MQTT](zigbee2mqtt/README.md) + [Mosquitto](mosquitto/README.md) | Zigbee device integration via MQTT |
+| [ESPHome](esphome/README.md) | Firmware for ESP boards |
+| [Minecraft](minecraft/README.md) | Modded game server |
+| [WireGuard](wireguard/README.md) | Self-hosted VPN for remote access, runs directly on the server without Docker |
+| [Ollama](ollama/README.md) | Runs language models locally, CPU only |
+| [LLM Assistant](llm-assistant/README.md) | Controls the Home Assistant lights with plain English (my thesis project) |
 
 (Each Docker service has its own folder with a README explaining the setup and a "docker-compose.yml")
 
@@ -32,7 +34,9 @@ A separate ESP32-based project controls the power and reset buttons of a PC remo
 
 ## Hardware
 
-- **CPU:** AMD FX-8320 (8 cores)
-- **RAM:** 24GB DDR3
-- **OS Disk:** 223.6GB SSD (Ubuntu Server)
-- **Storage:** 2x 931.5GB HDDs (in RAID1)
+| Part | Details |
+|---|---|
+| CPU | AMD FX-8320 (8 cores) |
+| RAM | 24GB DDR3 |
+| OS Disk | 223.6GB SSD (Ubuntu Server) |
+| Storage | 2x 931.5GB HDDs (in RAID1) |
