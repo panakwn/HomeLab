@@ -6,16 +6,6 @@ The model is a ready-made one (`llama3.2:3b`, not trained by me). What I built a
 
 ## How it works
 
-```mermaid
-flowchart LR
-    C([Command]) --> F{Word filter}
-    F -->|about lights| M[Model]
-    F -->|anything else| R([Refused])
-    M -->|JSON| V{Checks}
-    V -->|valid| H[Home Assistant]
-    V -->|anything wrong| R
-```
-
 1. The command is cut to one line of up to 200 characters
 2. A word filter refuses commands that have nothing to do with lights
 3. The model turns the command into JSON
