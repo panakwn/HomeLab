@@ -9,11 +9,7 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 
 ## Services
 
-- **Samba** — NAS / LAN file sharing
-- **Pi-hole** — DNS server and network-wide ad blocking
 - **Jellyfin** — media streaming server
-- **Netdata** — server monitoring, HDD health, and email alerts
-- **Uptime Kuma** — service uptime monitoring
 - **Home Assistant** — home automation
 - **Zigbee2MQTT + Mosquitto** — Zigbee device integration via MQTT
 - **ESPHome** — firmware for ESP boards
@@ -23,6 +19,10 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 - **LLM Assistant** — controls the Home Assistant lights with plain English (my thesis project)
 
 (Each service has its own folder with a README explaining the setup and a "docker-compose.yml")
+
+## Planned
+
+- **Samba** — NAS / LAN file sharing
 
 ## IoT & Automation
  
@@ -35,4 +35,4 @@ A separate ESP32-based project controls the power and reset buttons of a PC remo
 - **CPU:** AMD FX-8320 (8 cores)
 - **RAM:** 22GB DDR3
 - **OS Disk:** 223.6GB SSD (Ubuntu Server)
-- **Storage:** 3x 931.5GB HDDs (in RAID1)
+- **Storage:** 2x 931.5GB HDDs (in RAID1)

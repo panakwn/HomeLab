@@ -1,17 +1,17 @@
 # NAS & Storage
 
-Network attached storage powered by a 3-drive RAID1 array, shared over the local network via Samba.
+Network attached storage powered by a 2-drive RAID1 array. Sharing it over the local network with Samba is planned.
 
 ## Storage
 
-Three 931.5GB drives configured in a RAID1 (mirroring) array using Linux's software RAID (`mdadm`).
+Two 931.5GB drives configured in a RAID1 (mirroring) array using Linux's software RAID (`mdadm`).
 
-RAID1 was chosen for redundancy — if one drive fails, data remains intact on the other two. The trade-off is that usable capacity equals one drive's size (~931GB).
+RAID1 was chosen for redundancy — if one drive fails, data remains intact on the other one. The trade-off is that usable capacity equals one drive's size (~931GB).
 
-The array is mounted at `/srv/storage` with two subdirectories:
+The array is mounted at `/srv/storage` with these subdirectories:
 
-- `media/` — used by Jellyfin for movies, series, and music
-- `files/` — general file storage, shared over the network via Samba
+- `files/` — general file storage, with the Jellyfin library in `files/Jellyfin/`
+- `<service>-config/` — configuration of the Docker services
 
 ## Why software RAID over hardware RAID
 
@@ -28,7 +28,7 @@ lsblk
 ```bash
 cat /proc/mdstat
 ```
-A healthy array shows `[3/3] [UUU]`.
+A healthy array shows `[2/2] [UU]`.
 
 **3. Format the array**
 ```bash
@@ -37,9 +37,9 @@ sudo mkfs.ext4 /dev/md0
 
 **4. Mount**
 ```bash
-sudo mkdir -p /srv/storage/media
-sudo mkdir -p /srv/storage/files
+sudo mkdir -p /srv/storage
 sudo mount /dev/md0 /srv/storage
+sudo mkdir -p /srv/storage/files
 ```
 
 **5. Auto-mount on boot via `/etc/fstab`**
@@ -51,4 +51,4 @@ UUID=<your-uuid> /srv/storage ext4 defaults 0 2
  
 ## File Sharing
 
-Samba runs in Docker and shares `/srv/storage/files` over the local network. See [`docker-compose.yml`](docker-compose.yml) for the full configuration.
+Planned, not running yet. See [Samba](../Samba).

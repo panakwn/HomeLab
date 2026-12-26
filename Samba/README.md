@@ -1,5 +1,7 @@
 # Samba
 
+> Planned, not running yet.
+
 Network file sharing over the local network, giving access to the storage array from any device (Windows, Linux, macOS).
 
 ## Access
@@ -25,7 +27,7 @@ services:
       - /srv/storage/files:/share
     environment:
       - SHARE=files;/share;yes;no;no;all
-      - USER=panakwn;<password>
+      - USER=<user>;<password>
     restart: unless-stopped
 ```
 
