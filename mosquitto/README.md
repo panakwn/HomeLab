@@ -1,6 +1,6 @@
 # Mosquitto
 
-MQTT broker. Carries the messages between [Zigbee2MQTT](../Zigbee2MQTT) and [Home Assistant](../Home%20Assistant).
+MQTT broker. Carries the messages between [Zigbee2MQTT](../zigbee2mqtt/README.md) and [Home Assistant](../home-assistant/README.md).
 
 ## Notes
 

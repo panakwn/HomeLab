@@ -3,5 +3,5 @@
 *.log
 __pycache__/
 ollama/data/
-Minecraft/data/
-Minecraft/modpacks/
+minecraft/data/
+minecraft/modpacks/

@@ -6,6 +6,16 @@ The model is a ready-made one (`llama3.2:3b`, not trained by me). What I built a
 
 ## How it works
 
+```mermaid
+flowchart LR
+    C([Command]) --> F{Word filter}
+    F -->|about lights| M[Model]
+    F -->|anything else| R([Refused])
+    M -->|JSON| V{Checks}
+    V -->|valid| H[Home Assistant]
+    V -->|anything wrong| R
+```
+
 1. The command is cut to one line of up to 200 characters
 2. A word filter refuses commands that have nothing to do with lights
 3. The model turns the command into JSON
@@ -25,7 +35,7 @@ make the floor lamp red
 | Accuracy | **27 of 28 commands (96%)** |
 | Typical response | 5.0 s |
 
-Every version, with what changed and how well it did, is in [versions](versions).
+Every version, with what changed and how well it did, is in [versions](versions/README.md).
 
 Measured on an AMD FX-8320 with DDR3 and no GPU. The model reads about 15 tokens/s and writes about 6 tokens/s. The fixed part of the prompt goes first so that Ollama can reuse it: the same command took 14.7 s the first time and 3.9 s the second.
 
@@ -39,7 +49,7 @@ Measured on an AMD FX-8320 with DDR3 and no GPU. The model reads about 15 tokens
 
 ## Setup
 
-Needs Python 3, [Ollama](../ollama) and Home Assistant. No Python packages.
+Needs Python 3, [Ollama](../ollama/README.md) and Home Assistant. No Python packages.
 
 ```bash
 cp .env.example .env      # fill in the Home Assistant token and a password

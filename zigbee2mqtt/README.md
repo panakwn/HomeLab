@@ -1,6 +1,6 @@
 # Zigbee2MQTT
 
-Connects the Zigbee devices to Home Assistant, through a Sonoff ZBDongle-E and the [Mosquitto](../Mosquitto) broker.
+Connects the Zigbee devices to Home Assistant, through a Sonoff ZBDongle-E and the [Mosquitto](../mosquitto/README.md) broker.
 
 ## Access
 

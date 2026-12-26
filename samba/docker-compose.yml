@@ -1,0 +1,13 @@
+services:
+  samba:
+    image: dperson/samba
+    container_name: samba
+    ports:
+      - "445:445"
+      - "139:139"
+    volumes:
+      - /srv/storage/files:/share
+    environment:
+      - SHARE=files;/share;yes;no;no;all
+      - USER=<user>;<password>
+    restart: unless-stopped

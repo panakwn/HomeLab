@@ -1,6 +1,6 @@
 # Ollama
 
-Runs language models locally. Used by [LLM Assistant](../llm-assistant).
+Runs language models locally. Used by [LLM Assistant](../llm-assistant/README.md).
 
 ## Setup
 
