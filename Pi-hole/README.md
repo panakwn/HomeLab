@@ -8,11 +8,11 @@ Browser extensions only block ads in the browser. Pi-hole blocks at the DNS leve
 
 ## Access
 
-- Dashboard: `http://192.168.1.10/admin`
+- Dashboard: `http://<server-ip>/admin`
 
 ## How it works
 
-The router's DHCP server is configured to hand out `192.168.1.10` as the DNS server for all devices. When a device tries to resolve a domain that's on the blocklist, Pi-hole returns an empty response instead of the real IP — the request never leaves the network.
+The router's DHCP server is configured to hand out `<server-ip>` as the DNS server for all devices. When a device tries to resolve a domain that's on the blocklist, Pi-hole returns an empty response instead of the real IP — the request never leaves the network.
 
 Upstream DNS (for legitimate queries) is Google (`8.8.8.8` / `8.8.4.4`).
 

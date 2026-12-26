@@ -1,0 +1,13 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    network_mode: host
+    volumes:
+      - /srv/storage/homeassistant-config:/config
+      - /dev:/dev
+    environment:
+      - TZ=Europe/Athens
+    devices:
+      - /dev/serial/by-id/<usb-device>:/dev/ttyUSB0
+    restart: unless-stopped

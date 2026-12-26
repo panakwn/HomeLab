@@ -4,7 +4,6 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 
 ## Security
 
-- SSH key authentication only (password login disabled)
 - UFW firewall, allowing only necessary ports
 - Remote access via WireGuard VPN only
 
@@ -17,6 +16,8 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 - **Uptime Kuma** — service uptime monitoring
 - **Home Assistant** — home automation
 - **Zigbee2MQTT + Mosquitto** — Zigbee device integration via MQTT
+- **ESPHome** — firmware for ESP boards
+- **Minecraft** — modded game server
 - **WireGuard** — self-hosted VPN for remote access
 - **Ollama** — runs language models locally, CPU only
 - **LLM Assistant** — controls the Home Assistant lights with plain English (my thesis project)

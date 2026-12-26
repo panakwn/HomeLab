@@ -1,0 +1,11 @@
+services:
+  esphome:
+    image: ghcr.io/esphome/esphome
+    container_name: esphome
+    ports:
+      - "6052:6052"
+    volumes:
+      - /srv/storage/esphome-config:/config
+    environment:
+      - TZ=Europe/Athens
+    restart: unless-stopped

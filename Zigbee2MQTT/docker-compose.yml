@@ -1,0 +1,14 @@
+services:
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt
+    container_name: zigbee2mqtt
+    ports:
+      - "8099:8080"
+    volumes:
+      - ./:/app/data
+      - /run/udev:/run/udev:ro
+    devices:
+      - /dev/serial/by-id/<zigbee-adapter>:/dev/ttyUSB0
+    environment:
+      - TZ=Europe/Athens
+    restart: unless-stopped

@@ -1,0 +1,29 @@
+services:
+  mc:
+    image: itzg/minecraft-server:java21
+    container_name: atm10sky
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    ports:
+      - "25599:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "NEOFORGE"
+      VERSION: "1.21.1"
+      NEOFORGE_VERSION: "21.1.250"
+      GENERIC_PACK: "/modpacks/ATM10SKY-2.2.0-server.zip"
+      INIT_MEMORY: "4G"
+      MAX_MEMORY: "10G"
+      USE_AIKAR_FLAGS: "true"
+      MAX_PLAYERS: "10"
+      ALLOW_FLIGHT: "TRUE"
+      ONLINE_MODE: "TRUE"
+      ENABLE_WHITELIST: "TRUE"
+      ENFORCE_WHITELIST: "TRUE"
+      WHITELIST: "<players>"
+      OPS: "<admin>"
+      TZ: "Europe/Athens"
+    volumes:
+      - "./data:/data"
+      - "./modpacks:/modpacks:ro"

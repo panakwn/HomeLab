@@ -4,8 +4,8 @@ Network file sharing over the local network, giving access to the storage array 
 
 ## Access
 
-- Windows: `\\192.168.1.10\files`
-- Linux/macOS: `smb://192.168.1.10/files`
+- Windows: `\\<server-ip>\files`
+- Linux/macOS: `smb://<server-ip>/files`
 
 ## Storage
 
