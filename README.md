@@ -18,6 +18,8 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 - **Home Assistant** — home automation
 - **Zigbee2MQTT + Mosquitto** — Zigbee device integration via MQTT
 - **WireGuard** — self-hosted VPN for remote access
+- **Ollama** — runs language models locally, CPU only
+- **LLM Assistant** — controls the Home Assistant lights with plain English (my thesis project)
 
 (Each service has its own folder with a README explaining the setup and a "docker-compose.yml")
 

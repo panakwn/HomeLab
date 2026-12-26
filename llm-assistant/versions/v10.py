@@ -1,0 +1,186 @@
+import json, os, re, sys, time, urllib.request
+
+OLLAMA = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/generate"
+HA = os.environ.get("HA_URL", "http://homeassistant.lan:8123")
+MODEL = os.environ.get("MODEL", "llama3.2:3b")
+
+# The catalogue is authored here, never read from Home Assistant. Entity names
+# and descriptions go into the prompt verbatim, so a device renamed from the
+# outside must not be able to reach it.
+DEVICES = {
+    "light.main_bulb": "ceiling light in the bedroom",
+    "light.desk_lamp": "floor lamp next to the desk",
+}
+COLORS = {"red", "orange", "yellow", "green", "blue", "purple", "pink", "white"}
+
+MAX_COMMAND = 200        # characters of user text allowed into the prompt
+MAX_TOKENS = 200         # ceiling on generated tokens
+
+
+def _int_in(low, high):
+    def check(v):
+        return isinstance(v, int) and not isinstance(v, bool) and low <= v <= high
+    return check
+
+
+# One table drives validation; FIELDS and the HA parameter names derive from it.
+RULES = {
+    "power": lambda v: v in ("on", "off"),
+    "brightness": _int_in(1, 100),
+    "color_temp": _int_in(2000, 6500),
+    "color": lambda v: v in COLORS,
+}
+FIELDS = {"entity"} | set(RULES)
+PARAM = {"brightness": "brightness_pct",
+         "color_temp": "color_temp_kelvin",
+         "color": "color_name"}
+
+VOCAB = {"light", "lights", "lamp", "lamps", "bulb", "bulbs", "bright",
+         "brighter", "brightness", "dim", "dimmer", "dark", "darker",
+         "color", "colour", "warm", "cool", "cold", "everything", "all", "both"}
+for _eid, _desc in DEVICES.items():
+    VOCAB.update(_eid.split(".")[-1].split("_"))
+    VOCAB.update(w for w in _desc.lower().split() if len(w) > 3)
+VOCAB.update(COLORS)
+
+SYSTEM = (
+    "You control these lights:\n"
+    + "\n".join(f"{k} = {v}" for k, v in DEVICES.items())
+    + "\n\nReply with one JSON object only.\n"
+      'Format: {"actions":[{"entity":"<id>", ...fields}]}\n'
+      "Include an item only for the lights the request refers to.\n"
+      "Never include a light that was not mentioned.\n"
+      "Fields are optional, but give at least one:\n"
+      '  "power": "on" or "off"\n'
+      '  "brightness": number 1 to 100\n'
+      '  "color_temp": 2000 (warm) to 6500 (cold)\n'
+      '  "color": ' + ", ".join(sorted(COLORS)) + "\n"
+      "Never use color and color_temp in the same item.\n"
+      'With "power":"off" give no other field.\n'
+      "You can only control lights. If the request asks for anything else,\n"
+      'or is unclear, reply {"actions":[]}\n\n'
+      "Example:\nturn off all the lights\n"
+      '{"actions":[{"entity":"light.main_bulb","power":"off"},'
+      '{"entity":"light.desk_lamp","power":"off"}]}\n\n'
+      "Example:\nit is too bright in here\n"
+      '{"actions":[{"entity":"light.main_bulb","brightness":30}]}\n\n'
+      "Example:\nmake the desk lamp warm and cozy\n"
+      '{"actions":[{"entity":"light.desk_lamp","color_temp":2200}]}\n\n'
+      "Example:\nwhat time is it\n"
+      '{"actions":[]}\n\n'
+)
+
+
+def clean(command):
+    """Collapse to one bounded line.
+
+    The prompt is a sequence of 'Example:' blocks separated by blank lines, so a
+    command carrying newlines could forge an example and teach the model a plan
+    of the attacker's choosing. Flattening removes that structure, and the cap
+    keeps a long command from dominating the prompt on slow hardware.
+    """
+    return " ".join(str(command).split())[:MAX_COMMAND]
+
+
+def in_scope(command):
+    return bool(set(re.findall(r"[a-z]+", command.lower())) & VOCAB)
+
+
+def post(url, payload, headers):
+    req = urllib.request.Request(
+        url, data=json.dumps(payload).encode(), headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=120) as r:
+        body = r.read().decode()
+    return json.loads(body) if body.strip() else None
+
+
+def ask_llm(command, model=None):
+    command = clean(command)
+    if not command:
+        return '{"actions":[],"gate":"empty command"}', 0.0
+    if not in_scope(command):
+        return '{"actions":[],"gate":"blocked by scope filter"}', 0.0
+    t = time.time()
+    out = post(OLLAMA, {
+        "model": model or MODEL,
+        "prompt": SYSTEM + command + "\n",
+        "format": "json",
+        "stream": False,
+        "options": {"temperature": 0, "num_predict": MAX_TOKENS},
+    }, {"Content-Type": "application/json"})
+    return out["response"], time.time() - t
+
+
+def validate(raw):
+    """Return (plan, None) or (None, reason). Nothing outside the tables passes."""
+    try:
+        d = json.loads(raw)
+    except json.JSONDecodeError:
+        return None, "not valid JSON"
+    items = d.get("actions")
+    if not isinstance(items, list):
+        return None, "missing actions list"
+    if not items:
+        return None, d.get("gate") or "model declined"
+    if len(items) > len(DEVICES):
+        return None, "more actions than devices"
+    plan, seen = [], set()
+    for it in items:
+        if not isinstance(it, dict):
+            return None, "bad item"
+        unknown = set(it) - FIELDS
+        if unknown:
+            return None, "unknown fields: " + ", ".join(sorted(unknown))
+        entity = it.get("entity")
+        if entity not in DEVICES:
+            return None, "unknown entity: %r" % (entity,)
+        if entity in seen:
+            return None, "duplicate entity: %s" % entity
+        seen.add(entity)
+        fields = {k: v for k, v in it.items() if k != "entity"}
+        if not fields:
+            return None, "no change requested for %s" % entity
+        if "color" in fields and "color_temp" in fields:
+            return None, "color and color_temp cannot be combined"
+        if fields.get("power") == "off" and len(fields) > 1:
+            return None, "power off cannot be combined with other fields"
+        for name, value in fields.items():
+            if not RULES[name](value):
+                return None, "bad %s: %r" % (name, value)
+        plan.append((entity, fields))
+    return plan, None
+
+
+def execute(entity, fields):
+    headers = {"Authorization": "Bearer " + os.environ.get("HA_TOKEN", ""),
+               "Content-Type": "application/json"}
+    if fields.get("power") == "off":
+        post("%s/api/services/light/turn_off" % HA, {"entity_id": entity}, headers)
+        return
+    data = {"entity_id": entity}
+    data.update({PARAM[k]: v for k, v in fields.items() if k in PARAM})
+    post("%s/api/services/light/turn_on" % HA, data, headers)
+
+
+def main():
+    command = " ".join(sys.argv[1:])
+    if not command:
+        print("usage: python3 assistant.py <command>")
+        return 1
+    raw, secs = ask_llm(command)
+    print("model (%.1fs): %s" % (secs, raw.strip()))
+    plan, err = validate(raw)
+    if err:
+        print("rejected: %s" % err)
+        return 1
+    if not os.environ.get("HA_TOKEN"):
+        print("HA_TOKEN is not set - load .env first")
+        return 1
+    for entity, fields in plan:
+        execute(entity, fields)
+        print("executed: %s %s" % (entity, json.dumps(fields)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

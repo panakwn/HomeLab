@@ -1,0 +1,27 @@
+# Install:
+#   sudo cp assistant.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now assistant
+# Logs:
+#   journalctl -u assistant -f
+
+[Unit]
+Description=LLM assistant web interface
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=panakwn
+WorkingDirectory=/home/panakwn/docker/llm-assistant
+EnvironmentFile=/home/panakwn/docker/llm-assistant/.env
+ExecStart=/usr/bin/python3 /home/panakwn/docker/llm-assistant/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/panakwn/docker/llm-assistant
+
+[Install]
+WantedBy=multi-user.target
