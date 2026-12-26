@@ -5,3 +5,7 @@ __pycache__/
 ollama/data/
 minecraft/data/
 minecraft/modpacks/
+immich/cache/
+immich/postgres/
+nextcloud/db/
+nextcloud/html/

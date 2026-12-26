@@ -11,6 +11,8 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 
 | Service | What it does |
 |---|---|
+| [Immich](immich/README.md) | Photo library, replaces Google Photos |
+| [Nextcloud](nextcloud/README.md) | File storage and sync, replaces Google Drive |
 | [Jellyfin](jellyfin/README.md) | Media streaming server |
 | [Home Assistant](home-assistant/README.md) | Home automation |
 | [Zigbee2MQTT](zigbee2mqtt/README.md) + [Mosquitto](mosquitto/README.md) | Zigbee device integration via MQTT |
@@ -21,10 +23,6 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 | [LLM Assistant](llm-assistant/README.md) | Controls the Home Assistant lights with plain English (my thesis project) |
 
 (Each Docker service has its own folder with a README explaining the setup and a "docker-compose.yml")
-
-## Planned
-
-- **[Samba](samba/README.md)** — NAS / LAN file sharing
 
 ## IoT & Automation
  

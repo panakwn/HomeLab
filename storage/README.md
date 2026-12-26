@@ -9,6 +9,8 @@ RAID protects from a broken drive, not from deleted files, so it does not replac
 Mounted at `/srv/storage`:
 
 - `files/` — general files, with the media library in `files/Jellyfin/`
+- `immich/` — photos and videos
+- `nextcloud/` — personal files
 - `<service>-config/` — configuration of the Docker services
 
 ## Why software RAID

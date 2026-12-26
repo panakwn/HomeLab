@@ -1,0 +1,47 @@
+services:
+  db:
+    image: mariadb:11.8
+    container_name: nextcloud-db
+    command: --transaction-isolation=READ-COMMITTED
+    volumes:
+      - ./db:/var/lib/mysql
+    environment:
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+    restart: unless-stopped
+
+  redis:
+    image: redis:alpine
+    container_name: nextcloud-redis
+    restart: unless-stopped
+
+  app: &app
+    image: nextcloud:35-apache
+    container_name: nextcloud
+    depends_on: [db, redis]
+    ports:
+      - "8088:80"
+    volumes:
+      - ./html:/var/www/html
+      - /srv/storage/nextcloud:/var/www/html/data
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=redis
+      - NEXTCLOUD_TRUSTED_DOMAINS=<server-ip>
+      - PHP_UPLOAD_LIMIT=10G
+      - PHP_MEMORY_LIMIT=1G
+      - APACHE_BODY_LIMIT=0
+      - TZ=Europe/Athens
+    restart: unless-stopped
+
+  cron:
+    <<: *app
+    container_name: nextcloud-cron
+    depends_on: [app]
+    ports: []
+    entrypoint: /cron.sh
