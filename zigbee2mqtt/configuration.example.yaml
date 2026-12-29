@@ -1,0 +1,12 @@
+# Copy to configuration.yaml and fill in the <...> values.
+# configuration.yaml has the real passwords and is not in this repo.
+mqtt:
+  server: mqtt://<server-ip>:1883
+  user: zigbee2mqtt
+  password: '<mqtt-password>'
+serial:
+  port: /dev/ttyUSB0
+  adapter: ezsp
+frontend:
+  enabled: true
+  auth_token: '<web-password>'

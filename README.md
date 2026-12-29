@@ -6,6 +6,8 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 
 - UFW firewall, allowing only necessary ports
 - Remote access via WireGuard VPN only
+- MQTT and the Zigbee2MQTT web page require a password
+- Passwords, keys and tokens are not in this repo. The files here have placeholders like `<mqtt-password>`
 
 ## Services
 

@@ -9,3 +9,6 @@ immich/cache/
 immich/postgres/
 nextcloud/db/
 nextcloud/html/
+
+# Real configuration with passwords
+zigbee2mqtt/configuration.yaml

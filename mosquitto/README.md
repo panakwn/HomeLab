@@ -5,4 +5,6 @@ MQTT broker. Carries the messages between [Zigbee2MQTT](../zigbee2mqtt/README.md
 ## Notes
 
 - Listens on port 1883
-- Configuration, data and logs are stored under `/srv/storage`, so they survive container recreation
+- Anonymous connections are refused, each client has its own user and password
+- The logs go to Docker: `docker logs mosquitto`
+- Configuration and data are stored under `/srv/storage`, so they survive container recreation
