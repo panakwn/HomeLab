@@ -6,6 +6,7 @@ This is my personal homelab — an old desktop repurposed as a home server. I bu
 
 - UFW firewall, allowing only necessary ports
 - Remote access via WireGuard VPN only
+- The MQTT broker refuses anonymous connections, and each client has its own user
 
 ## Services
 
